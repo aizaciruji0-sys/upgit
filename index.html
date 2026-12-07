@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SINGULARITY // CORE v8</title>
+<style>
+:root{--bg:#fff;--sf:#f4f4f5;--fg:#000;--mt:#666;--bd:#d4d4d8;--ib:#000;--if:#fff}
+@media(prefers-color-scheme:dark){:root{--bg:#000;--sf:#0c0c0c;--fg:#fff;--mt:#888;--bd:#262626;--ib:#fff;--if:#000}}
+*{box-sizing:border-box;margin:0;padding:0;border-radius:0!important;box-shadow:none!important;transition:none!important;animation:none!important}
+body{background:var(--bg);color:var(--fg);font:400 clamp(.75rem,.7rem + .25vw,.85rem)/1.4 ui-monospace,monospace;min-height:100vh;display:flex;flex-direction:column;justify-content:space-between;padding:clamp(.75rem,2vw,1.5rem)}
+a{color:inherit}button,input,textarea,select{font:inherit;color:inherit;background:0}button,select{cursor:pointer}button:disabled{opacity:.35;cursor:not-allowed}
+.w{width:100%;flex:1;display:flex;flex-direction:column;gap:.7rem}.r{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.45rem}
+.hdr{border-bottom:1px solid var(--bd);padding-bottom:.5rem}.ttl{font-weight:700;letter-spacing:.08em}.sub{font-size:.73rem;color:var(--mt);word-break:break-all}
+.lnk{font-size:.73rem;font-weight:700;text-decoration:underline;word-break:break-all}.dot{width:8px;height:8px;background:var(--mt);display:inline-block}.dot.on{background:var(--fg)}
+.btn{border:1px solid var(--bd);padding:.4rem .65rem;font-size:.72rem;font-weight:700;text-transform:uppercase}.btn:hover:not(:disabled){border-color:var(--fg)}
+.sm{padding:.22rem .45rem;font-size:.66rem}.sld{background:var(--ib);color:var(--if);border-color:var(--ib)}.sld:hover:not(:disabled){background:var(--bg);color:var(--fg);border-color:var(--fg)}
+.main-btn{width:100%;padding:.6rem;font-size:.78rem;letter-spacing:.08em}
+.pnl{background:var(--sf);border:1px solid var(--bd);padding:.65rem;display:flex;flex-direction:column;gap:.55rem}.hid{display:none!important}
+.crud-bar{border-bottom:1px solid var(--bd);padding-bottom:.5rem;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.4rem}
+.g-cfg{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:.45rem}.g-act{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:.45rem}
+.rel{position:relative;display:flex;align-items:center}.inp{width:100%;background:var(--bg);border:1px solid var(--bd);padding:.4rem .5rem;font-size:.75rem;outline:none}.inp:focus{border-color:var(--fg)}
+select.inp option{background:var(--bg);color:var(--fg)}
+.eye{position:absolute;right:.3rem;font-size:.6rem;font-weight:700;padding:.14rem .3rem;border:1px solid var(--bd);background:var(--sf)}.hnt{display:flex;justify-content:space-between;font-size:.64rem;color:var(--mt);margin-top:.2rem}
+.opt{border-top:1px solid var(--bd);padding-top:.45rem;display:flex;flex-wrap:wrap;justify-content:space-between;gap:.45rem;font-size:.7rem}.chk{display:flex;align-items:center;gap:.3rem;cursor:pointer}
+.dz{border:1px dashed var(--bd);padding:.55rem .7rem;background:var(--sf);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.45rem}
+.dz.act,.slt.act{border:1px solid var(--fg)}.g-slt{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:.55rem}
+.slt{background:var(--sf);border:1px solid var(--bd);padding:.55rem;display:flex;flex-direction:column;gap:.4rem}
+.pth{flex:1;min-width:0;border:0;border-bottom:1px solid var(--bd);padding:.18rem 0;font-size:.73rem;font-weight:700;outline:none}.pth:focus{border-bottom-color:var(--fg)}
+input[type=file]{width:100%;font-size:.69rem}input[type=file]::file-selector-button{background:var(--bg);border:1px solid var(--bd);color:var(--fg);padding:.2rem .45rem;margin-right:.4rem;font:inherit;cursor:pointer}
+.meta{display:flex;justify-content:space-between;font-size:.64rem;color:var(--mt)}
+.trm{flex:1;min-height:135px;border:1px solid var(--bd);display:flex;flex-direction:column}
+.thdr,.bnr{background:var(--sf);border-bottom:1px solid var(--bd);padding:.36rem .65rem;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:.45rem;font-size:.67rem}
+.bdg{font-size:.6rem;font-weight:700;border:1px solid var(--fg);padding:.08rem .3rem}
+pre{flex:1;padding:.65rem;font-size:.72rem;line-height:1.42;white-space:pre-wrap;word-break:break-all;overflow-y:auto}
+footer{margin-top:.8rem;padding-top:.45rem;border-top:1px solid var(--bd);display:flex;flex-wrap:wrap;justify-content:space-between;font-size:.64rem;color:var(--mt)}
+</style>
+</head>
+<body>
+<main class="w">
+    <header class="hdr r">
+        <div>
+            <div class="ttl">SINGULARITY // CORE v8</div>
+            <div class="r" style="justify-content:flex-start;margin-top:2px">
+                <span id="tLbl" class="sub">TARGET: aizaciruji0-sys/katalogapp [main]</span>
+                <a id="pLnk" href="https://aizaciruji0-sys.github.io/katalogapp/" target="_blank" rel="noopener noreferrer" class="lnk">↗ https://aizaciruji0-sys.github.io/katalogapp/</a>
+            </div>
+        </div>
+        <div class="r">
+            <button id="tSet" type="button" class="btn sm" onclick="togSet()">PENGATURAN [–]</button>
+            <span id="dot" class="dot"></span>
+            <span id="st" style="font-size:.7rem;font-weight:700">IDLE</span>
+        </div>
+    </header>
+
+    <section id="sPnl" class="pnl">
+        <!-- CRUD & COPY PROFIL KONFIGURASI -->
+        <div class="crud-bar">
+            <div class="r" style="flex:1;min-width:210px">
+                <select id="pSel" class="inp" style="flex:1;min-width:130px;padding:.28rem .4rem;font-size:.71rem;font-weight:700" onchange="selProf(this.value)"></select>
+                <input id="pNam" type="text" placeholder="NAMA PROFIL" class="inp" style="flex:1;min-width:110px;padding:.28rem .45rem;font-size:.71rem">
+            </div>
+            <div class="r">
+                <button id="bSav" type="button" class="btn sm sld" onclick="saveProf(0)">SIMPAN</button>
+                <button type="button" class="btn sm" onclick="saveProf(1)">+ BARU</button>
+                <button type="button" class="btn sm" onclick="dupProf()">COPY PROFIL</button>
+                <button id="bCpJ" type="button" class="btn sm" onclick="cpJson()">COPY JSON</button>
+                <button type="button" class="btn sm" onclick="delProf()">HAPUS</button>
+            </div>
+        </div>
+
+        <div class="g-cfg">
+            <div style="grid-column:span 2">
+                <div class="rel">
+                    <input id="tok" type="password" placeholder="GITHUB TOKEN (PAT)" autocomplete="off" class="inp" style="padding-right:3.2rem">
+                    <button id="tTok" type="button" class="eye" onclick="togTok()">SHOW</button>
+                </div>
+                <div class="hnt">
+                    <span>Scope: repo</span>
+                    <a href="https://github.com/settings/tokens/new?scopes=repo&description=Singularity%20Core" target="_blank" rel="noopener noreferrer" style="text-decoration:underline;font-weight:700;color:var(--fg)">↗ Buat Token GitHub</a>
+                </div>
+            </div>
+            <input id="eml" type="email" placeholder="EMAIL GIT AUTHOR" autocomplete="off" class="inp">
+            <input id="own" type="text" value="aizaciruji0-sys" placeholder="OWNER" autocomplete="off" class="inp">
+            <input id="rep" type="text" value="katalogapp" placeholder="REPO" autocomplete="off" class="inp">
+            <input id="brn" type="text" value="main" placeholder="BRANCH" autocomplete="off" class="inp">
+        </div>
+        <div class="g-act">
+            <button id="bRep" type="button" class="btn" onclick="mkRepo()">+ BUAT REPO BARU</button>
+            <button id="bPag" type="button" class="btn" onclick="onPages()">AKTIFKAN GITHUB PAGES</button>
+        </div>
+        <div class="opt">
+            <div class="r" style="gap:.9rem">
+                <label class="chk"><input id="cBak" type="checkbox" checked> Auto-archive (_old)</label>
+                <label class="chk"><input id="cPrv" type="checkbox"> Private</label>
+                <label class="chk"><input id="cPag" type="checkbox" checked> Auto-Pages</label>
+            </div>
+            <button type="button" onclick="rstCfg()" style="text-decoration:underline;color:var(--mt);font-size:.68rem">Reset Default</button>
+        </div>
+    </section>
+
+    <section style="display:flex;flex-direction:column;gap:.5rem">
+        <div id="dz" class="dz">
+            <span style="font-size:.7rem">APAPUN INSTAN: DROP FILE/FOLDER, PILIH, ATAU <b>CTRL+V</b></span>
+            <div class="r">
+                <input id="fMul" type="file" multiple class="hid">
+                <input id="fDir" type="file" webkitdirectory directory multiple class="hid">
+                <button type="button" class="btn sm" onclick="$('fMul').click()">FILE</button>
+                <button type="button" class="btn sm" onclick="$('fDir').click()">FOLDER</button>
+                <button type="button" class="btn sm" onclick="togTxt()">+ TEKS</button>
+                <button type="button" class="btn sm" onclick="addSlt()">+ SLOT</button>
+            </div>
+        </div>
+        <div id="qBox" class="pnl hid">
+            <div class="r">
+                <input id="qNam" type="text" placeholder="nama_file.html / .js / .json" class="inp" style="flex:1;min-width:160px">
+                <button type="button" class="btn sm sld" onclick="addTxt()">MUAT</button>
+                <button type="button" class="btn sm" onclick="togTxt(0)">✕</button>
+            </div>
+            <textarea id="qBod" rows="3" placeholder="Tempel atau ketik kode/teks..." class="inp"></textarea>
+        </div>
+        <div id="grd" class="g-slt"></div>
+    </section>
+
+    <button id="bDep" type="button" class="btn sld main-btn" onclick="run()">DEPLOY SEMUA BERKAS</button>
+
+    <section class="trm">
+        <div class="thdr">
+            <span>TELEMETRY // CRUD CORE</span>
+            <div class="r" style="gap:.6rem">
+                <button type="button" onclick="clrSlt()" style="font-size:.64rem">BERSIHKAN</button>
+                <button type="button" onclick="$('log').textContent='Siap.'" style="font-size:.64rem">CLEAR</button>
+            </div>
+        </div>
+        <div id="bnr" class="bnr hid">
+            <div class="r" style="min-width:0"><span class="bdg">LIVE</span><a id="bUrl" href="#" target="_blank" rel="noopener noreferrer" class="lnk"></a></div>
+            <button id="cUrl" type="button" class="btn sm" onclick="cpUrl()">SALIN</button>
+        </div>
+        <pre id="log">Siap. Drop file/folder, Ctrl+V kode/gambar, lalu klik DEPLOY.</pre>
+    </section>
+</main>
+<footer><span>CRUD CONFIG // COPY // FLAT MONOCHROME // ZERO-FX</span><span>v8</span></footer>
+<script>
+const $ = id => document.getElementById(id),
+      DEF = { O: 'aizaciruji0-sys', R: 'katalogapp', B: 'main', S: ['index.html', 'boot.js'], K: 'sc_v8' };
+
+let DB = { cur: 'p1', hid: false, list: {} };
+
+const defItem = (n = 'Default') => ({
+    n, t: '', e: '', o: DEF.O, r: DEF.R, b: DEF.B, s: [...DEF.S], bak: true, prv: false, pag: true
+});
+const cfg = () => ({ o: $('own').value.trim() || DEF.O, r: $('rep').value.trim() || DEF.R, b: $('brn').value.trim() || DEF.B }),
+      pUrl = (c = cfg()) => `https://${c.o.toLowerCase()}.github.io/${c.r}/`,
+      log = m => { const l = $('log'); l.textContent += `\n[${new Date().toTimeString().slice(0, 8)}] ${m}`; l.scrollTop = l.scrollHeight; },
+      st = (on, t) => { $('st').textContent = t; $('dot').className = 'dot' + (on ? ' on' : ''); },
+      busy = b => ['bDep', 'bRep', 'bPag'].forEach(i => $(i).disabled = b),
+      sz = b => !b ? '0 B' : `${(b / 1024 ** Math.min(Math.log(b) / Math.log(1024) | 0, 2)).toFixed(b < 1024 ? 0 : 1)} ${['B', 'KB', 'MB'][Math.min(Math.log(b) / Math.log(1024) | 0, 2)]}`;
+
+const togSet = (h = null) => {
+    DB.hid = h !== null ? h : !$('sPnl').classList.contains('hid');
+    $('sPnl').classList.toggle('hid', DB.hid);
+    $('tSet').textContent = DB.hid ? 'PENGATURAN [+]' : 'PENGATURAN [–]';
+    persist();
+};
+const togTok = () => { const p = $('tok').type === 'password'; $('tok').type = p ? 'text' : 'password'; $('tTok').textContent = p ? 'HIDE' : 'SHOW'; };
+const togTxt = (s = null) => { const x = s !== null ? s : $('qBox').classList.contains('hid'); $('qBox').classList.toggle('hid', !x); if (x) $('qNam').focus(); };
+
+const cpStr = (str, btnId, lbl) => {
+    const i = document.createElement('input'); i.value = str; document.body.appendChild(i); i.select(); document.execCommand('copy'); i.remove();
+    if (btnId) { $(btnId).textContent = 'OK'; setTimeout(() => $(btnId).textContent = lbl, 1e3); }
+};
+const cpUrl = () => cpStr($('bUrl').href, 'cUrl', 'SALIN');
+const cpJson = () => {
+    const d = readForm(); delete d.t;
+    cpStr(JSON.stringify(d), 'bCpJ', 'COPY JSON');
+    log(`Konfigurasi "${d.n}" disalin ke clipboard (tanpa token).`);
+};
+
+const showBnr = (u = null) => {
+    const url = u || pUrl();
+    $('bUrl').href = $('pLnk').href = url;
+    $('bUrl').textContent = url;
+    $('pLnk').textContent = `↗ ${url}`;
+    $('bnr').classList.remove('hid');
+};
+const updHdr = () => {
+    const c = cfg(), u = pUrl(c);
+    $('tLbl').textContent = `TARGET: ${c.o}/${c.r} [${c.b}]`;
+    $('pLnk').href = u; $('pLnk').textContent = `↗ ${u}`;
+};
+
+const readForm = () => {
+    const s = [...document.querySelectorAll('.pth')].map(i => i.value.trim());
+    return {
+        n: $('pNam').value.trim() || DB.list[DB.cur]?.n || 'Profil',
+        t: $('tok').value.trim(), e: $('eml').value.trim(),
+        o: $('own').value.trim() || DEF.O, r: $('rep').value.trim() || DEF.R, b: $('brn').value.trim() || DEF.B,
+        s: s.length ? s : [...DEF.S],
+        bak: $('cBak').checked, prv: $('cPrv').checked, pag: $('cPag').checked
+    };
+};
+
+const persist = () => {
+    DB.list[DB.cur] = readForm();
+    try { localStorage.setItem(DEF.K, JSON.stringify(DB)); } catch {}
+    renderSel();
+};
+
+const renderSel = () => {
+    const sel = $('pSel');
+    sel.innerHTML = Object.entries(DB.list).map(([id, v]) => `<option value="${id}">${v.n} (${v.r})</option>`).join('');
+    sel.value = DB.cur;
+};
+
+const applyForm = d => {
+    $('pNam').value = d.n || 'Default';
+    $('tok').value = d.t || ''; $('eml').value = d.e || '';
+    $('own').value = d.o || DEF.O; $('rep').value = d.r || DEF.R; $('brn').value = d.b || DEF.B;
+    $('cBak').checked = d.bak !== false; $('cPrv').checked = !!d.prv; $('cPag').checked = d.pag !== false;
+    $('grd').innerHTML = '';
+    (d.s?.length ? d.s : DEF.S).forEach(p => addSlt(p, null, true));
+    updHdr(); renderSel();
+};
+
+/* CRUD & COPY PROFIL */
+function saveProf(asNew = 0) {
+    const d = readForm();
+    if (asNew) {
+        const id = 'p' + Date.now().toString(36);
+        d.n = $('pNam').value.trim() && $('pNam').value.trim() !== DB.list[DB.cur]?.n ? $('pNam').value.trim() : `${d.r}_${Object.keys(DB.list).length + 1}`;
+        DB.cur = id; DB.list[id] = d;
+        log(`CRUD CREATE: Profil "${d.n}" dibuat.`);
+    } else {
+        DB.list[DB.cur] = d;
+        log(`CRUD UPDATE: Pengaturan "${d.n}" disimpan.`);
+    }
+    $('pNam').value = d.n;
+    persist();
+    $('bSav').textContent = 'TERSIMPAN'; setTimeout(() => $('bSav').textContent = 'SIMPAN', 1e3);
+}
+
+function selProf(id) {
+    if (!DB.list[id]) return;
+    DB.cur = id; applyForm(DB.list[id]);
+    try { localStorage.setItem(DEF.K, JSON.stringify(DB)); } catch {}
+    log(`CRUD READ: Memuat profil "${DB.list[id].n}".`);
+}
+
+function dupProf() {
+    const src = readForm(), id = 'p' + Date.now().toString(36);
+    const copy = { ...src, n: `${src.n} (Copy)`, s: [...src.s] };
+    DB.cur = id; DB.list[id] = copy;
+    applyForm(copy); persist();
+    log(`CRUD COPY: Profil diduplikasi -> "${copy.n}".`);
+}
+
+function delProf() {
+    const keys = Object.keys(DB.list);
+    if (keys.length <= 1) return rstCfg();
+    const oldName = DB.list[DB.cur]?.n;
+    delete DB.list[DB.cur];
+    DB.cur = Object.keys(DB.list)[0];
+    applyForm(DB.list[DB.cur]); persist();
+    log(`CRUD DELETE: Profil "${oldName}" dihapus.`);
+}
+
+function addSlt(p = '', f = null, skipSave = false) {
+    const d = document.createElement('div'); d.className = 'slt';
+    d.innerHTML = `<div class="r" style="gap:.35rem"><input type="text" value="${p}" placeholder="path/file.ext" class="pth"><button type="button" class="btn sm rm">✕</button></div><input type="file" class="fl"><div class="meta"><span class="mn">Menunggu...</span><span class="ms">0 B</span></div>`;
+    const pi = d.querySelector('.pth'), fi = d.querySelector('.fl'), mn = d.querySelector('.mn'), ms = d.querySelector('.ms');
+    const bind = (file, cp = null) => {
+        if (!file) { mn.textContent = 'Menunggu...'; ms.textContent = '0 B'; return; }
+        if (cp) pi.value = cp; else if (!pi.value.trim()) pi.value = file.webkitRelativePath || file.name;
+        mn.textContent = file.name; ms.textContent = sz(file.size); persist();
+    };
+    fi.onchange = () => bind(fi.files[0]);
+    pi.oninput = persist;
+    d.querySelector('.rm').onclick = () => $('grd').children.length > 1 ? (d.remove(), persist()) : (fi.value = pi.value = '', bind(null));
+    ['dragenter', 'dragover'].forEach(e => d.addEventListener(e, v => { v.preventDefault(); d.classList.add('act'); }));
+    ['dragleave', 'drop'].forEach(e => d.addEventListener(e, v => { v.preventDefault(); d.classList.remove('act'); }));
+    d.addEventListener('drop', v => {
+        const fs = v.dataTransfer?.files;
+        if (fs?.length) { const dt = new DataTransfer(); dt.items.add(fs[0]); fi.files = dt.files; bind(fs[0]); if (fs.length > 1) loadBatch([...fs].slice(1)); }
+    });
+    $('grd').appendChild(d);
+    if (f) { const dt = new DataTransfer(); dt.items.add(f); fi.files = dt.files; bind(f, p || f.name); }
+    if (!skipSave) persist();
+}
+
+function loadBatch(list, isDir = false) {
+    const fs = [...(list || [])].filter(f => !f.name.startsWith('.DS_Store'));
+    if (!fs.length) return;
+    fs.forEach(f => {
+        let rel = f.webkitRelativePath || f.name;
+        if (isDir && rel.includes('/')) rel = rel.split('/').slice(1).join('/') || rel;
+        const cs = [...document.querySelectorAll('.slt')];
+        const s = cs.find(c => !c.querySelector('.fl').files.length && c.querySelector('.pth').value.trim() === rel)
+               || cs.find(c => !c.querySelector('.fl').files.length && !c.querySelector('.pth').value.trim());
+        if (s) {
+            const dt = new DataTransfer(); dt.items.add(f);
+            const fi = s.querySelector('.fl'); fi.files = dt.files; s.querySelector('.pth').value = rel; fi.dispatchEvent(new Event('change'));
+        } else addSlt(rel, f);
+    });
+    log(`Siap: ${fs.length} berkas dimuat.`);
+}
+
+function addTxt() {
+    const n = $('qNam').value.trim() || `note_${Date.now() / 1e3 | 0}.txt`, b = $('qBod').value;
+    if (!b.trim()) return log('INFO: Teks kosong.');
+    const f = new File([b], n.split('/').pop(), { type: 'text/plain' });
+    loadBatch([Object.defineProperty(f, 'webkitRelativePath', { value: n })]);
+    $('qNam').value = $('qBod').value = ''; togTxt(0);
+}
+const clrSlt = () => { $('grd').innerHTML = ''; DEF.S.forEach(p => addSlt(p, null, true)); persist(); log('Slot dibersihkan.'); };
+const rstCfg = () => {
+    const d = defItem(DB.list[DB.cur]?.n || 'Default');
+    DB.list[DB.cur] = d; applyForm(d); persist();
+    $('bnr').classList.add('hid'); log(`Profil "${d.n}" direset ke default.`);
+};
+
+const b64 = f => new Promise((r, j) => { const d = new FileReader(); d.onload = () => r(d.result.split(',')[1]); d.onerror = j; d.readAsDataURL(f); });
+async function api(ep, m = 'GET', d = null, k) {
+    const r = await fetch(`https://api.github.com${ep}`, {
+        method: m, headers: { Authorization: `Bearer ${k}`, Accept: 'application/vnd.github+json', 'Content-Type': 'application/json' },
+        ...(d && { body: JSON.stringify(d) })
+    });
+    if (m === 'GET' && r.status === 404) return null;
+    if (!r.ok) { let e = `HTTP ${r.status}`; try { e = (await r.json()).message || e; } catch {} throw new Error(e); }
+    return r.status === 204 ? {} : r.json();
+}
+const meta = (m, c) => { const e = $('eml').value.trim(), o = { message: m, branch: c.b }; if (e) o.author = o.committer = { name: c.o, email: e }; return o; };
+
+async function mkRepo() {
+    const k = $('tok').value.trim(), c = cfg();
+    if (!k) return togSet(0), st(0, 'NO TOKEN'), log('ERR: Token wajib.');
+    busy(1); st(1, 'CREATING'); log(`Buat repo ${c.o}/${c.r}...`);
+    try {
+        await api('/user/repos', 'POST', { name: c.r, private: $('cPrv').checked, auto_init: true }, k);
+        persist(); st(1, 'READY'); log(`OK: Repo ${c.o}/${c.r} dibuat.`); showBnr();
+    } catch (e) { st(0, 'ERR'); log(`ERR: ${e.message}`); } finally { busy(0); }
+}
+
+async function onPages(sil = false) {
+    const k = $('tok').value.trim(), c = cfg();
+    if (!k) return !sil && (togSet(0), st(0, 'NO TOKEN'), log('ERR: Token wajib.'));
+    if (!sil) { busy(1); st(1, 'PAGES'); }
+    try {
+        const res = await api(`/repos/${c.o}/${c.r}/pages`, 'POST', { source: { branch: c.b, path: '/' } }, k);
+        const u = res?.html_url || pUrl(c); showBnr(u); if (!sil) st(1, 'LIVE'); log(`OK Pages: ${u}`);
+    } catch (e) {
+        if (e.message?.toLowerCase().includes('already')) { const u = pUrl(c); showBnr(u); if (!sil) st(1, 'LIVE'); log(`Pages aktif: ${u}`); }
+        else { if (!sil) st(0, 'ERR'); log(`Pages: ${e.message}`); }
+    } finally { if (!sil) busy(0); }
+}
+
+async function upFile(f, p, k, bak, c) {
+    const cp = p.replace(/^\/+/, ''), ep = cp.split('/').map(encodeURIComponent).join('/');
+    log(`Up ${f.name} -> ${cp}`);
+    const cnt = await b64(f), ex = await api(`/repos/${c.o}/${c.r}/contents/${ep}?ref=${encodeURIComponent(c.b)}`, 'GET', null, k);
+    let sha = null;
+    if (ex?.sha) {
+        if (bak) {
+            const i = cp.lastIndexOf('.'), bp = `${i > 0 ? cp.slice(0, i) : cp}_old_${Date.now() / 1e3 | 0}${i > 0 ? cp.slice(i) : ''}`;
+            await api(`/repos/${c.o}/${c.r}/contents/${bp.split('/').map(encodeURIComponent).join('/')}`, 'PUT', { ...meta(`Archive ${cp}`, c), content: ex.content.replace(/\s/g, '') }, k);
+            await api(`/repos/${c.o}/${c.r}/contents/${ep}`, 'DELETE', { ...meta(`Del ${cp}`, c), sha: ex.sha }, k);
+        } else sha = ex.sha;
+    }
+    await api(`/repos/${c.o}/${c.r}/contents/${ep}`, 'PUT', { ...meta(`Deploy ${cp}`, c), content: cnt, ...(sha && { sha }) }, k);
+    log(`OK: ${cp}`);
+}
+
+async function run() {
+    const k = $('tok').value.trim(), c = cfg();
+    if (!k) return togSet(0), st(0, 'NO TOKEN'), log('ERR: Token wajib.');
+    const tsk = [...document.querySelectorAll('.slt')].map(x => ({ f: x.querySelector('.fl').files[0], p: x.querySelector('.pth').value.trim() })).filter(x => x.f);
+    if (!tsk.length) return st(0, 'NO FILES'), log('ERR: Pilih minimal 1 berkas.');
+    persist(); busy(1); st(1, 'DEPLOY'); const t0 = performance.now();
+    try {
+        for (const t of tsk) await upFile(t.f, t.p || t.f.name, k, $('cBak').checked, c);
+        if ($('cPag').checked) await onPages(true); else showBnr();
+        st(1, 'DONE'); log(`SELESAI: ${tsk.length} berkas (${((performance.now() - t0) / 1e3).toFixed(2)}s).`);
+    } catch (e) { st(0, 'ERR'); log(`GAGAL: ${e.message}`); } finally { busy(0); }
+}
+
+window.addEventListener('DOMContentLoaded', () => {
+    ['tok', 'eml', 'own', 'rep', 'brn'].forEach(i => $(i).oninput = () => { updHdr(); persist(); });
+    ['cBak', 'cPrv', 'cPag'].forEach(i => $(i).onchange = persist);
+
+    const dz = $('dz');
+    ['dragenter', 'dragover'].forEach(e => dz.addEventListener(e, v => { v.preventDefault(); dz.classList.add('act'); }));
+    ['dragleave', 'drop'].forEach(e => dz.addEventListener(e, v => { v.preventDefault(); dz.classList.remove('act'); }));
+    dz.addEventListener('drop', v => loadBatch(v.dataTransfer?.files));
+    $('fMul').onchange = () => { loadBatch($('fMul').files); $('fMul').value = ''; };
+    $('fDir').onchange = () => { loadBatch($('fDir').files, true); $('fDir').value = ''; };
+
+    window.addEventListener('paste', v => {
+        if (['INPUT', 'TEXTAREA'].includes(document.activeElement?.tagName)) return;
+        const fs = [...(v.clipboardData?.items || [])].filter(i => i.kind === 'file').map(i => i.getAsFile()).filter(Boolean)
+            .map(f => new File([f], f.name && f.name !== 'image.png' ? f.name : `paste_${Date.now() / 1e3 | 0}.${f.type.split('/')[1] || 'bin'}`, { type: f.type }));
+        if (fs.length) return v.preventDefault(), loadBatch(fs);
+        const tx = v.clipboardData?.getData('text/plain');
+        if (tx?.trim()) {
+            v.preventDefault();
+            const nm = /<!doctype html|<html/i.test(tx) ? 'index.html' : /^\s*[\{\[]/.test(tx) ? 'data.json' : `paste_${Date.now() / 1e3 | 0}.txt`;
+            loadBatch([new File([tx], nm, { type: 'text/plain' })]);
+        }
+    });
+
+    let sv = null, oldV7 = null;
+    try { sv = JSON.parse(localStorage.getItem(DEF.K)); oldV7 = JSON.parse(localStorage.getItem('sc_v7')); } catch {}
+    if (sv?.list && Object.keys(sv.list).length) {
+        DB = sv;
+    } else if (oldV7) {
+        DB = { cur: 'p1', hid: !!oldV7.h, list: { p1: { ...defItem('Default'), t: oldV7.t || '', e: oldV7.e || '', o: oldV7.o || DEF.O, r: oldV7.r || DEF.R, b: oldV7.b || DEF.B, s: oldV7.s || [...DEF.S] } } };
+    } else {
+        DB = { cur: 'p1', hid: false, list: { p1: defItem('Default') } };
+    }
+    if (!DB.list[DB.cur]) DB.cur = Object.keys(DB.list)[0];
+    if (DB.hid) togSet(1);
+    applyForm(DB.list[DB.cur]);
+});
+</script>
+</body>
+</html>
